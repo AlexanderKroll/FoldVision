@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "foldvision"
+version = "0.1.0"
+description = "FoldVision protein 3D-CNN encoder"
+readme = "Readme.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "Alexander Kroll"}]
+
+dependencies = [
+  "huggingface_hub>=0.20",
+  "numba>=0.57",
+  "numpy>=1.23",
+  "pandas>=1.5",
+  "scipy>=1.8",
+  "safetensors>=0.4",
+  "torch>=2.0",
+  "tqdm>=4.0",
+]
+
+[project.optional-dependencies]
+train = [
+  "scikit-learn>=1.3",
+]
+psi = [
+  "transformers>=4.35,<4.56",
+]
+all = [
+  "scikit-learn>=1.3",
+  "transformers>=4.35,<4.56",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["foldvision*"]
